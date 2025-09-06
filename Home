@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer 90 - The Beautiful Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 128, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 139, 34, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 25%, rgba(0, 100, 0, 0.02) 25%, rgba(0, 100, 0, 0.02) 75%, transparent 75%);
+            background-size: 100px 100px, 150px 150px, 50px 50px;
+            animation: drift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(10px, -10px) rotate(1deg); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #228B22;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #32CD32;
+            text-shadow: 0 0 20px rgba(50, 205, 50, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px rgba(50, 205, 50, 0.8);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(50, 205, 50, 0.3);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #32CD32;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(50, 205, 50, 0.5); }
+            to { text-shadow: 0 0 30px rgba(50, 205, 50, 0.8), 0 0 40px rgba(50, 205, 50, 0.3); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        /* Soccer Ball Animation */
+        .soccer-ball {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            width: 80px;
+            height: 80px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: bounce 2s ease-in-out infinite, spin 3s linear infinite;
+        }
+
+        .soccer-ball::before {
+            content: '⚽';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Blog Posts Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(50, 205, 50, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover::before {
+            transform: scale(1);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            border-color: #32CD32;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-card h3 {
+            color: #32CD32;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .blog-card p {
+            color: #cccccc;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .blog-meta {
+            color: #888;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* About Page */
+        .about-content {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+            border: 2px solid #333;
+            position: relative;
+        }
+
+        .about-content::before {
+            content: '⚽';
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .about-content h2 {
+            color: #32CD32;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cccccc;
+        }
+
+        /* Social Media Page */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-card {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid #333;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(50, 205, 50, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-card:hover::before {
+            left: 100%;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #32CD32;
+            box-shadow: 0 20px 40px rgba(50, 205, 50, 0.2);
+        }
+
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .social-card h3 {
+            color: #32CD32;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-card p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Add New Post Button */
+        .add-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(50, 205, 50, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .add-post-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 30px rgba(50, 205, 50, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 2px solid #228B22;
+            text-align: center;
+        }
+
+        .footer p {
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #1a1a1a;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .soccer-ball {
+                display: none;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #333;
+            border-top: 3px solid #32CD32;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Background Pattern -->
+    <div class="background-pattern"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">Soccer 90</div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item active" onclick="showPage('home')">Home</li>
+                    <li class="nav-item" onclick="showPage('about')">About</li>
+                    <li class="nav-item" onclick="showPage('social')">Social</li>
+                </ul>
+                <div class="mobile-menu" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="soccer-ball"></div>
+                <h1>Soccer 90</h1>
+                <p>Your ultimate destination for football passion, insights, and the beautiful game</p>
+            </section>
+
+            <div class="blog-grid">
+                <article class="blog-card" onclick="openPost('post1')">
+                    <h3>The Magic of the Beautiful Game</h3>
+                    <p>Football isn't just a sport - it's a universal language that connects hearts across the globe. Discover what makes this game so special...</p>
+                    <div class="blog-meta">Posted 2 days ago • 5 min read</div>
+                </article>
+
+                <article class="blog-card" onclick="openPost('post2')">
+                    <h3>Top 10 Goals That Changed History</h3>
+                    <p>From Pelé's bicycle kick to Messi's solo runs, some goals transcend the sport itself. Here are the moments that defined football...</p>
+                    <div class="blog-meta">Posted 5 days ago • 8 min read</div>
+                </article>
+
+                <article class="blog-card" onclick="openPost('post3')">
+                    <h3>The Evolution of Modern Football</h3>
+                    <p>How has the beautiful game changed over the decades? From tactics to technology, explore football's incredible journey...</p>
+                    <div class="blog-meta">Posted 1 week ago • 6 min read</div>
+                </article>
+
+                <article class="blog-card" onclick="openPost('post4')">
+                    <h3>World Cup Legends: Stories Untold</h3>
+                    <p>Behind every World Cup victory are incredible stories of determination, skill, and heart. Meet the legends who made history...</p>
+                    <div class="blog-meta">Posted 1 week ago • 10 min read</div>
+                </article>
+
+                <article class="blog-card" onclick="openPost('post5')">
+                    <h3>The Science Behind the Perfect Shot</h3>
+                    <p>What makes a goal unstoppable? Dive into the physics, psychology, and technique that create football's most memorable moments...</p>
+                    <div class="blog-meta">Posted 2 weeks ago • 7 min read</div>
+                </article>
+
+                <article class="blog-card" onclick="openPost('post6')">
+                    <h3>Rising Stars: Next Generation Talents</h3>
+                    <p>Meet the young players who are reshaping football's future. These rising stars are already making waves in the world stage...</p>
+                    <div class="blog-meta">Posted 2 weeks ago • 9 min read</div>
+                </article>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <section class="hero">
+                <h1>About Soccer 90</h1>
+                <p>The story behind the passion</p>
+            </section>
+
+            <div class="about-content">
+                <h2>Our Mission</h2>
+                <div class="about-text">
+                    <p>Welcome to Soccer 90 - where football passion meets storytelling excellence. We believe that football is more than just a game; it's a beautiful tapestry of human emotion, skill, and unforgettable moments that deserve to be celebrated and shared.</p>
+                    
+                    <p>Our mission is to bring you closer to the heart of the beautiful game. From in-depth tactical analyses to heartwarming stories of triumph and perseverance, we cover every aspect of football that makes this sport truly magical.</p>
+                    
+                    <p>Whether you're a casual fan or a football fanatic, Soccer 90 is your home for authentic, engaging content that captures the essence of why we all fell in love with this incredible sport. Join us as we explore the stories, strategies, and spectacular moments that make football the world's most beloved game.</p>
+                    
+                    <p>Here at Soccer 90, every post is crafted with the same passion that drives players on the pitch. Because football isn't just what we write about - it's who we are.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Page -->
+        <div id="social" class="page">
+            <section class="hero">
+                <h1>Connect With Us</h1>
+                <p>Follow Soccer 90 across all platforms</p>
+            </section>
+
+            <div class="social-grid">
+                <div class="social-card" onclick="openSocial('instagram')">
+                    <span class="social-icon">📸</span>
+                    <h3>Instagram</h3>
+                    <p>Behind-the-scenes content and visual stories</p>
+                </div>
+
+                <div class="social-card" onclick="openSocial('twitter')">
+                    <span class="social-icon">🐦</span>
+                    <h3>Twitter</h3>
+                    <p>Real-time updates and football discussions</p>
+                </div>
+
+                <div class="social-card" onclick="openSocial('youtube')">
+                    <span class="social-icon">🎥</span>
+                    <h3>YouTube</h3>
+                    <p>Video content and match analyses</p>
+                </div>
+
+                <div class="social-card" onclick="openSocial('facebook')">
+                    <span class="social-icon">👥</span>
+                    <h3>Facebook</h3>
+                    <p>Community discussions and news</p>
+                </div>
+
+                <div class="social-card" onclick="openSocial('tiktok')">
+                    <span class="social-icon">🎵</span>
+                    <h3>TikTok</h3>
+                    <p>Quick clips and trending football content</p>
+                </div>
+
+                <div class="social-card" onclick="openSocial('discord')">
+                    <span class="social-icon">💬</span>
+                    <h3>Discord</h3>
+                    <p>Live chat with fellow football fans</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Post Button -->
+    <button class="add-post-btn" onclick="addNewPost()" title="Add New Post">+</button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Soccer 90. All rights reserved. | The Beautiful Game Never Stops</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Open Blog Post (placeholder)
+        function openPost(postId) {
+            alert(`Opening blog post: ${postId}\n\nThis is where you'd implement the full post view. You can customize this to show the complete article content.`);
+        }
+
+        // Open Social Media Links
+        function openSocial(platform) {
+            const links = {
+                instagram: 'https://instagram.com/soccer90',
+                twitter: 'https://twitter.com/soccer90',
+                youtube: 'https://youtube.com/@soccer90',
+                facebook: 'https://facebook.com/soccer90',
+                tiktok: 'https://tiktok.com/@soccer90',
+                discord: 'https://discord.gg/soccer90'
+            };
+            
+            // Replace with your actual social media links
+            alert(`This would open: ${links[platform]}\n\nReplace these URLs with your actual social media profiles in the JavaScript code.`);
+            // window.open(links[platform], '_blank');
+        }
+
+        // Add New Post Function
+        function addNewPost() {
+            const title = prompt('Enter blog post title:');
+            if (title) {
+                const content = prompt('Enter blog post content preview:');
+                if (content) {
+                    const blogGrid = document.querySelector('.blog-grid');
+                    const newPost = document.createElement('article');
+                    newPost.className = 'blog-card';
+                    newPost.innerHTML = `
+                        <h3>${title}</h3>
+                        <p>${content}</p>
+                        <div class="blog-meta">Posted just now • New post</div>
+                    `;
+                    blogGrid.insertBefore(newPost, blogGrid.firstChild);
+                    alert('New post added successfully!');
+                }
+            }
+        }
+
+        // Smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.blog-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateY(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
